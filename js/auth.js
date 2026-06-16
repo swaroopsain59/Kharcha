@@ -189,7 +189,7 @@ async function googleLogin(){
 
             redirectTo:
 
-            "http://127.0.0.1:5500/dashboard.html"
+            "https://kharcha-finance.netlify.app/dashboard.html"
         }
     });
 
