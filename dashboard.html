@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Kharcha</title>
+
+    <link rel="stylesheet"
+
+    href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+
+    <link rel="stylesheet"
+    href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar"
+    id="sidebar">
+
+        <div>
+
+            <div class="logo">
+
+                <div class="logo-icon">
+                    ₹
+                </div>
+
+                <div>
+
+                    <h2>Kharcha</h2>
+
+                    <small>
+                        Finance Tracker
+                    </small>
+
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <button
+                onclick="navigate('dashboard')">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>
+                        Overview
+                    </span>
+
+                </button>
+
+                <button
+                onclick="navigate('expenses')">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <span>
+                        Expenses
+                    </span>
+
+                </button>
+
+                <button
+                onclick="navigate('income')">
+
+                    <i class="fa-solid fa-money-bill-wave"></i>
+
+                    <span>
+                        Income
+                    </span>
+
+                </button>
+
+                <button
+                onclick="navigate('reports')">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                    <span>
+                        Reports
+                    </span>
+
+                </button>
+
+            </nav>
+
+        </div>
+
+        <button
+        onclick="logout()"
+        class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+
+        </button>
+
+    </aside>
+
+    <div class="overlay"
+    id="overlay"
+    onclick="closeSidebar()"></div>
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <button
+            class="menu-btn"
+            onclick="toggleSidebar()">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <div class="topbar-right">
+
+                <div class="profile-wrapper">
+
+                    <div
+                    class="user-avatar"
+                    id="userAvatar"
+                    onclick="toggleProfileMenu()">
+
+                        S
+
+                    </div>
+
+                    <div class="profile-menu"
+                    id="profileMenu">
+
+                        <div class="profile-top">
+
+                            <div
+                            class="profile-avatar"
+                            id="profileAvatar">
+
+                                S
+
+                            </div>
+
+                            <div>
+
+                                <h3 id="profileName">
+                                    User
+                                </h3>
+
+                                <p id="profileEmail">
+                                    email
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <button onclick="logout()">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            Logout
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <section
+        id="dashboardSection">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h1>
+                        Overview
+                    </h1>
+
+                    <p class="section-subtitle">
+                        Manage your finances with confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="cards-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-icon blue">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <span>Balance</span>
+
+                    <h2 id="monthlyBalanceCard">₹0</h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon red">
+                        <i class="fa-solid fa-arrow-trend-down"></i>
+                    </div>
+
+                    <span>Expenses</span>
+
+                    <h2 id="monthlyExpenseCard">₹0</h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon green">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+
+                    <span>Income</span>
+
+                    <h2 id="monthlyIncomeCard">₹0</h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-icon purple">
+                        <i class="fa-solid fa-calendar"></i>
+                    </div>
+
+                    <span>Top Category</span>
+                    <h2 id="topCategory">--</h2>
+
+                </div>
+
+            </div>
+
+            <div class="forms-grid">
+
+                <div class="modern-form">
+
+                    <div class="form-top">
+                        <h2>Add Expense</h2>
+                    </div>
+
+                    <input
+                    type="number"
+                    id="amount"
+                    placeholder="Amount">
+
+                    <div class="category-picker">
+
+                        <button
+                        class="category-chip"
+
+                        onclick="selectCategory(this,'Food')">
+
+                            🍔 Food
+                        </button>
+
+
+                        <button
+                        class="category-chip"
+
+                        onclick="selectCategory(this,'Travel')">
+
+                            ✈ Travel
+                        </button>
+
+
+                        <button
+                        class="category-chip"
+
+                        onclick="selectCategory(this,'Shopping')">
+
+                            🛒 Shopping
+                        </button>
+
+
+                        <button
+                        class="category-chip"
+
+                        onclick="selectCategory(this,'Bills')">
+
+                            💡 Bills
+                        </button>
+
+
+                        <button
+                        class="category-chip"
+
+                        onclick="selectCategory(this,'Entertainment')">
+
+                            🎬 Entertainment
+                        </button>
+
+
+                        <button
+                        class="category-chip"
+
+                        onclick="selectCategory(this,'Other')">
+
+                            🧩 Other
+                        </button>
+
+                    </div>
+
+
+                    <input
+                    type="hidden"
+
+                    id="category">
+
+                    <input
+                    type="text"
+                    id="description"
+                    placeholder="Description">
+
+                    <div class="date-input-wrap">
+
+                        <input
+                        type="text"
+
+                        id="expenseDate"
+
+                        placeholder="Select Date">
+
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                    </div>
+
+                    <button onclick="addExpense()">
+                        Add Expense
+                    </button>
+
+                </div>
+
+                <div class="modern-form">
+
+                    <div class="form-top">
+                        <h2>Add Income</h2>
+                    </div>
+
+                    <input
+                    type="number"
+                    id="incomeAmount"
+                    placeholder="Income Amount">
+
+                    <input
+                    type="text"
+                    id="incomeSource"
+                    placeholder="Income Source">
+
+                    <div class="date-input-wrap">
+
+                        <input
+                        type="text"
+                        id="incomeDate"
+                        placeholder="Income Date">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                    </div>
+
+                    <button onclick="addIncome()">
+                        Add Income
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="transactions-section">
+
+                <div class="section-header small">
+
+                    <div>
+                        <h2>Latest Transactions</h2>
+                    </div>
+
+                </div>
+
+                <div id="expenseContainer"></div>
+
+            </div>
+
+        </section>
+
+        <section
+        id="expensesSection"
+        style="display:none;">
+
+            <div class="expense-page-top">
+
+                <div>
+
+                    <h1>Expenses</h1>
+
+                    <p>
+                        Analyze spending, savings and monthly trends.
+                    </p>
+
+                </div>
+
+                <div class="filters">
+
+                    <select
+                    id="monthFilter"
+                    onchange="filterExpenses()">
+
+                        <option value="0">January</option>
+                        <option value="1">February</option>
+                        <option value="2">March</option>
+                        <option value="3">April</option>
+                        <option value="4">May</option>
+                        <option value="5">June</option>
+                        <option value="6">July</option>
+                        <option value="7">August</option>
+                        <option value="8">September</option>
+                        <option value="9">October</option>
+                        <option value="10">November</option>
+                        <option value="11">December</option>
+
+                    </select>
+
+                    <select
+                    id="yearFilter"
+                    onchange="filterExpenses()">
+
+                        <option>2026</option>
+                        <option>2025</option>
+                        <option>2024</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="month-overview">
+
+                <div class="overview-item">
+
+                    <span>Income</span>
+
+                    <h3 id="monthlyIncomeTotal">
+                        ₹0
+                    </h3>
+
+                </div>
+
+                <div class="overview-item">
+
+                    <span>Expense</span>
+
+                    <h3 id="filteredExpenseTotal">
+                        ₹0
+                    </h3>
+
+                </div>
+
+                <div class="overview-item">
+
+                    <span>Net Balance</span>
+
+                    <h3 id="monthlyBalance">
+                        ₹0
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div
+            id="allExpenses"
+            class="expense-list"></div>
+
+        </section>
+
+        <section
+        id="incomeSection"
+        style="display:none;">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h1>Income</h1>
+
+                    <p>
+                        Track earnings and income sources.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div
+            id="incomeList"
+            class="expense-list"></div>
+
+        </section>
+
+        <section id="reportsSection">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h1>Reports</h1>
+
+                    <p class="section-subtitle">
+                        Financial insights and analytics.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="cards-grid reports-cards">
+
+                <div class="summary-card">
+
+                    <span>Net Savings</span>
+
+                    <h2 id="reportSavings">
+                        ₹0
+                    </h2>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <span>Transactions</span>
+
+                    <h2 id="reportTransactions">
+                        0
+                    </h2>
+                    <p id="reportTransactionsDetails"
+                    class="report-card-detail">
+                    --
+                    </p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <span>Top Category</span>
+
+                    <h2 id="reportTopCategory">
+                        --
+                    </h2>
+                    <p id="reportTopCategoryDetails"
+                    class="report-card-detail">
+                    --
+                    </p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <span>Highest Expense</span>
+
+                    <h2 id="reportHighestExpense">
+                        ₹0
+                    </h2>
+                    <p id="reportHighestExpenseDetails"
+                    class="report-card-detail">
+                    --
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="reports-grid">
+
+                <div class="chart-card cashflow-card">
+
+                    <h3>Monthly Cash Flow</h3>
+
+                    <canvas id="incomeExpenseChart"></canvas>
+
+                </div>
+
+                <div class="chart-card expense-card">
+
+                    <h3>Expense Distribution</h3>
+
+                    <div class="expense-chart-wrapper">
+
+                        <div class="donut-container">
+
+                            <canvas id="expenseCategoryChart"></canvas>
+
+                            <div class="donut-center">
+
+                                <div class="center-title">
+                                    Total Expenses
+                                </div>
+
+                                <div
+                                    id="totalExpenseAmount"
+                                    class="center-amount">
+
+                                    ₹0
+
+                                </div>
+
+                                <div class="center-month">
+
+                                    This Month
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="expenseLegend"
+                            class="expense-legend">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="reports-table-card">
+
+                <h3>Recent Transactions</h3>
+
+                <div id="reportsTransactionsTable"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div id="deleteModal"
+
+class="delete-modal">
+
+    <div class="delete-box">
+
+        <h2 id="deleteTitle">
+            Delete Income?
+        </h2>
+
+        <p id="deleteText">
+            This action cannot be undone.
+        </p>
+
+
+
+        <div class="delete-actions">
+
+            <button
+
+            onclick="closeDeleteModal()"
+
+            class="cancel-delete">
+
+                Cancel
+
+            </button>
+
+
+
+            <button
+
+            id="confirmDeleteBtn"
+
+            class="confirm-delete">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div id="editExpenseModal" class="delete-modal">
+
+    <div class="delete-box">
+
+        <h2>Edit Expense</h2>
+
+        <input type="number" id="editAmount">
+
+        <input type="text" id="editDescription">
+
+        <input type="date" id="editDate">
+
+        <button onclick="saveEdit()">
+            Save Changes
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Login • Kharcha</title>
+
+    <link rel="stylesheet"
+    href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+</head>
+
+<body class="auth-body">
+
+
+
+<div class="auth-container">
+
+
+
+    <div class="auth-card">
+
+
+
+        <div class="auth-logo">
+
+            <div class="auth-logo-icon">
+                ₹
+            </div>
+
+
+
+            <h1>
+                Kharcha
+            </h1>
+
+
+
+            <p>
+                Smart expense tracking
+            </p>
+
+        </div>
+
+
+
+        <div class="auth-form">
+
+
+
+            <div class="input-group">
+
+                <label>
+                    Email
+                </label>
+
+
+
+                <input
+                type="email"
+                id="email"
+                placeholder="Enter email">
+
+            </div>
+
+
+
+            <div class="input-group">
+
+                <label>
+                    Password
+                </label>
+
+
+
+                <input
+                type="password"
+                id="password"
+                placeholder="Enter password">
+
+            </div>
+
+
+
+            <button onclick="login()"
+            class="auth-btn">
+
+                Login
+
+            </button>
+
+
+            <button
+            onclick="googleLogin()"
+
+            class="google-btn">
+
+                <img
+                src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+
+                class="google-icon">
+
+                Continue with Google
+
+            </button>
+
+
+
+            <div class="auth-footer">
+
+                Don’t have an account?
+
+                <a href="register.html">
+
+                    Register
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script src="js/supabase.js"></script>
+
+<script src="js/auth.js"></script>
+
+</body>
+</html>

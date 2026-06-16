@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kharcha</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script src="js/supabase.js"></script>
+
+    <style>
+        body{
+            background:#121212;
+            color:white;
+            font-family:Arial;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        h1{
+            font-size:40px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Loading Kharcha...</h1>
+
+<script>
+
+async function checkUser(){
+
+    const { data: { user } } = await supabaseClient.auth.getUser();
+
+    if(user){
+        window.location.href = "dashboard.html";
+    }
+    else{
+        window.location.href = "login.html";
+    }
+}
+
+checkUser();
+
+</script>
+
+</body>
+</html>
