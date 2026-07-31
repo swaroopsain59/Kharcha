@@ -131,6 +131,23 @@
 
             <div class="topbar-right">
 
+                <div
+                class="topbar-search"
+                id="topbarSearch">
+
+                    <button
+                    class="search-toggle-btn"
+                    id="searchToggleBtn"
+                    type="button"
+                    title="Search transactions"
+                    onclick="toggleSearch()">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                    </button>
+
+                </div>
+
                 <div class="profile-wrapper">
 
                     <div
@@ -183,6 +200,30 @@
 
             </div>
 
+        </div>
+
+        <div
+            class="search-box"
+            id="searchBox">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+            type="search"
+            id="transactionSearch"
+            placeholder="Search transactions"
+            autocomplete="off"
+            oninput="handleSearchInput()">
+
+            <button
+            type="button"
+            class="search-clear-btn"
+            title="Clear search"
+            onclick="clearSearch()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
         </div>
 
         <section
@@ -260,7 +301,23 @@
                 <div class="modern-form">
 
                     <div class="form-top">
-                        <h2>Add Expense</h2>
+
+                        <div class="form-title">
+
+                            <div class="form-icon expense-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Add Expense</h2>
+
+                                <p>Track your daily spending</p>
+
+                            </div>
+
+                        </div>
+
                     </div>
 
                     <input
@@ -268,68 +325,24 @@
                     id="amount"
                     placeholder="Amount">
 
-                    <div class="category-picker">
+                    <div class="category-dropdown">
 
                         <button
-                        class="category-chip"
+                            type="button"
+                            class="category-button"
+                            onclick="openCategorySheet()">
 
-                        onclick="selectCategory(this,'Food')">
+                            <span id="selectedCategory">
+                                🍔 Select Category
+                            </span>
 
-                            🍔 Food
-                        </button>
+                            <i class="fa-solid fa-chevron-down"></i>
 
-
-                        <button
-                        class="category-chip"
-
-                        onclick="selectCategory(this,'Travel')">
-
-                            ✈ Travel
-                        </button>
-
-
-                        <button
-                        class="category-chip"
-
-                        onclick="selectCategory(this,'Shopping')">
-
-                            🛒 Shopping
-                        </button>
-
-
-                        <button
-                        class="category-chip"
-
-                        onclick="selectCategory(this,'Bills')">
-
-                            💡 Bills
-                        </button>
-
-
-                        <button
-                        class="category-chip"
-
-                        onclick="selectCategory(this,'Entertainment')">
-
-                            🎬 Entertainment
-                        </button>
-
-
-                        <button
-                        class="category-chip"
-
-                        onclick="selectCategory(this,'Other')">
-
-                            🧩 Other
                         </button>
 
                     </div>
 
-
-                    <input
-                    type="hidden"
-
-                    id="category">
+                    <input type="hidden" id="category">
 
                     <input
                     type="text"
@@ -350,8 +363,12 @@
 
                     </div>
 
-                    <button onclick="addExpense()">
-                        Add Expense
+                    <button class="primary-btn" onclick="addExpense()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        <span>Add Expense</span>
+
                     </button>
 
                 </div>
@@ -359,7 +376,23 @@
                 <div class="modern-form">
 
                     <div class="form-top">
-                        <h2>Add Income</h2>
+
+                        <div class="form-title">
+
+                            <div class="form-icon income-icon">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                            </div>
+
+                            <div>
+
+                                <h2>Add Income</h2>
+
+                                <p>Record your earnings</p>
+
+                            </div>
+
+                        </div>
+
                     </div>
 
                     <input
@@ -383,8 +416,12 @@
 
                     </div>
 
-                    <button onclick="addIncome()">
-                        Add Income
+                    <button class="primary-btn" onclick="addIncome()">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        <span>Add Income</span>
+
                     </button>
 
                 </div>
@@ -413,46 +450,119 @@
 
             <div class="expense-page-top">
 
-                <div>
+                <div class="expense-header">
 
-                    <h1>Expenses</h1>
+                    <div class="expense-header-left">
 
-                    <p>
-                        Analyze spending, savings and monthly trends.
-                    </p>
+                        <h1>Expenses</h1>
+
+                        <p>Analyze spending, savings and monthly trends.</p>
+
+                    </div>
 
                 </div>
 
-                <div class="filters">
+                <div class="expense-filter-container">
 
-                    <select
-                    id="monthFilter"
-                    onchange="filterExpenses()">
+                    <div class="filter-header">
 
-                        <option value="0">January</option>
-                        <option value="1">February</option>
-                        <option value="2">March</option>
-                        <option value="3">April</option>
-                        <option value="4">May</option>
-                        <option value="5">June</option>
-                        <option value="6">July</option>
-                        <option value="7">August</option>
-                        <option value="8">September</option>
-                        <option value="9">October</option>
-                        <option value="10">November</option>
-                        <option value="11">December</option>
+                        <div>
 
-                    </select>
+                            <h3>Filter Transactions</h3>
 
-                    <select
-                    id="yearFilter"
-                    onchange="filterExpenses()">
+                            <p>Select how you want to view your expenses.</p>
 
-                        <option>2026</option>
-                        <option>2025</option>
-                        <option>2024</option>
+                        </div>
 
-                    </select>
+                        <i class="fa-solid fa-filter"></i>
+
+                    </div>
+
+                    <div class="filter-cards">
+
+                        <div
+                            class="filter-card active"
+                            id="expenseMonthlyCard"
+                            data-period="monthly">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <span>Monthly</span>
+
+                        </div>
+
+                        <div
+                            class="filter-card"
+                            id="expenseYearlyCard"
+                            data-period="yearly">
+
+                            <i class="fa-solid fa-calendar"></i>
+
+                            <span>Yearly</span>
+
+                        </div>
+
+                        <div
+                            class="filter-card"
+                            id="expenseAllCard"
+                            data-period="all">
+
+                            <i class="fa-solid fa-infinity"></i>
+
+                            <span>All Time</span>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="expenseDateSelectors"
+                        class="date-selectors">
+
+                        <div
+                        class="selector-box"
+                        id="expenseMonthSelector">
+
+                            <label>Month</label>
+
+                            <select
+                                id="monthFilter"
+                                onchange="filterExpenses()">
+
+                                <option value="0">January</option>
+                                <option value="1">February</option>
+                                <option value="2">March</option>
+                                <option value="3">April</option>
+                                <option value="4">May</option>
+                                <option value="5">June</option>
+                                <option value="6">July</option>
+                                <option value="7">August</option>
+                                <option value="8">September</option>
+                                <option value="9">October</option>
+                                <option value="10">November</option>
+                                <option value="11">December</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="selector-box">
+
+                            <label>Year</label>
+
+                            <select
+                                id="yearFilter"
+                                onchange="filterExpenses()">
+
+                                <option>2026</option>
+                                <option>2025</option>
+                                <option>2024</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
@@ -502,15 +612,145 @@
         id="incomeSection"
         style="display:none;">
 
-            <div class="section-header">
+            <div class="expense-page-top">
 
-                <div>
+                <div class="expense-header">
 
-                    <h1>Income</h1>
+                    <div class="expense-header-left">
 
-                    <p>
-                        Track earnings and income sources.
-                    </p>
+                        <h1>Income</h1>
+
+                        <p>Track earnings and income sources.</p>
+
+                    </div>
+
+                </div>
+
+                <div class="expense-filter-container">
+
+                    <div class="filter-header">
+
+                        <div>
+
+                            <h3>Filter Transactions</h3>
+
+                            <p>Select how you want to view your income.</p>
+
+                        </div>
+
+                        <i class="fa-solid fa-filter"></i>
+
+                    </div>
+
+                    <div class="filter-cards">
+
+                        <div
+                            class="filter-card active"
+                            id="incomeMonthlyCard"
+                            data-period="monthly">
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <span>Monthly</span>
+
+                        </div>
+
+                        <div
+                            class="filter-card"
+                            id="incomeYearlyCard"
+                            data-period="yearly">
+
+                            <i class="fa-solid fa-calendar"></i>
+
+                            <span>Yearly</span>
+
+                        </div>
+
+                        <div
+                            class="filter-card"
+                            id="incomeAllCard"
+                            data-period="all">
+
+                            <i class="fa-solid fa-infinity"></i>
+
+                            <span>All Time</span>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="incomeDateSelectors"
+                        class="date-selectors">
+
+                        <div
+                        class="selector-box"
+                        id="incomeMonthSelector">
+
+                            <label>Month</label>
+
+                            <select
+                                id="incomeMonthFilter"
+                                onchange="filterIncome()">
+
+                                <option value="0">January</option>
+                                <option value="1">February</option>
+                                <option value="2">March</option>
+                                <option value="3">April</option>
+                                <option value="4">May</option>
+                                <option value="5">June</option>
+                                <option value="6">July</option>
+                                <option value="7">August</option>
+                                <option value="8">September</option>
+                                <option value="9">October</option>
+                                <option value="10">November</option>
+                                <option value="11">December</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="selector-box">
+
+                            <label>Year</label>
+
+                            <select
+                                id="incomeYearFilter"
+                                onchange="filterIncome()">
+
+                                <option>2026</option>
+                                <option>2025</option>
+                                <option>2024</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="income-overview">
+
+                <div class="overview-item">
+
+                    <span>Income Total</span>
+
+                    <h3 id="filteredIncomeTotal">
+                        â‚¹0
+                    </h3>
+
+                </div>
+
+                <div class="overview-item">
+
+                    <span>Transactions</span>
+
+                    <h3 id="filteredIncomeCount">
+                        0
+                    </h3>
 
                 </div>
 
@@ -662,6 +902,36 @@
 
     </main>
 
+    <!-- Backdrop -->
+    <div
+        class="sheet-backdrop"
+        id="categoryBackdrop"
+        onclick="closeCategorySheet()">
+    </div>
+
+    <!-- Bottom Sheet -->
+    <div
+        class="category-sheet"
+        id="categorySheet">
+
+        <div class="sheet-handle"></div>
+
+        <h3>Choose Category</h3>
+
+        <button onclick="selectCategory('Food','🍔 Food')">🍔 Food</button>
+
+        <button onclick="selectCategory('Travel','✈ Travel')">✈ Travel</button>
+
+        <button onclick="selectCategory('Shopping','🛒 Shopping')">🛒 Shopping</button>
+
+        <button onclick="selectCategory('Bills','💡 Bills')">💡 Bills</button>
+
+        <button onclick="selectCategory('Entertainment','🎬 Entertainment')">🎬 Entertainment</button>
+
+        <button onclick="selectCategory('Other','🧩 Other')">🧩 Other</button>
+
+    </div>
+
 </div>
 
 
@@ -713,23 +983,85 @@ class="delete-modal">
 
 <div id="editExpenseModal" class="delete-modal">
 
-    <div class="delete-box">
+    <div class="edit-box">
 
-        <h2>Edit Expense</h2>
+        <div class="edit-modal-header">
 
-        <input type="number" id="editAmount">
+            <div>
 
-        <input type="text" id="editDescription">
+                <h2 id="editModalTitle">Edit Expense</h2>
 
-        <input type="date" id="editDate">
+                <p id="editModalText">
+                    Update this transaction record.
+                </p>
 
-        <button onclick="saveEdit()">
-            Save Changes
-        </button>
+            </div>
+
+            <button
+            type="button"
+            class="edit-close-btn"
+            title="Close"
+            onclick="closeEditModal()">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="edit-form">
+
+            <label for="editAmount">Amount</label>
+
+            <input
+            type="number"
+            id="editAmount"
+            placeholder="Amount">
+
+            <label
+            id="editDescriptionLabel"
+            for="editDescription">Description</label>
+
+            <input
+            type="text"
+            id="editDescription"
+            placeholder="Description">
+
+            <label for="editDate">Date</label>
+
+            <input
+            type="date"
+            id="editDate">
+
+        </div>
+
+        <div class="edit-actions">
+
+            <button
+            type="button"
+            class="cancel-edit"
+            onclick="closeEditModal()">
+                Cancel
+            </button>
+
+            <button
+            type="button"
+            class="save-edit"
+            onclick="saveEdit()">
+                Save Changes
+            </button>
+
+        </div>
 
     </div>
 
 </div>
+
+<!-- =========================
+     TOAST NOTIFICATION
+========================= -->
+
+<div id="toastContainer"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script src="js/supabase.js"></script>

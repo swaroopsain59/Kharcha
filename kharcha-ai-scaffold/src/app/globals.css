@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* The one glass recipe used everywhere — defined once so every card in
+     the app is visually consistent. Never hand-roll bg-white/10 + blur
+     inline; extend this class instead. */
+  .glass-card {
+    @apply relative rounded-card border border-base-700/60 bg-base-800/60
+           shadow-glass backdrop-blur-glass;
+  }
+
+  .glass-card::before {
+    content: "";
+    @apply pointer-events-none absolute inset-0 rounded-card;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, transparent 40%);
+  }
+
+  /* Reserved for anything Nova AI generated — the violet glow is the
+     visual signal that "the AI said this," distinct from raw data cards. */
+  .nova-card {
+    @apply glass-card border-nova-600/30;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(139, 92, 246, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .tabular-money {
+    @apply font-mono tabular-nums;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    @apply outline-none ring-2 ring-nova-500 ring-offset-2 ring-offset-base-950;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
