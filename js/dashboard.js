@@ -5,8 +5,25 @@ let editingIncomeId = null;
 let incomeExpenseChart = null;
 let expenseCategoryChart = null;
 let editMode = "expense";
-let expenseFilterState = { period: "monthly" };
-let incomeFilterState = { period: "monthly" };
+let expenseFilterState = {
+
+    period: "monthly",
+
+    month: new Date().getMonth(),
+
+    year: new Date().getFullYear()
+
+};
+
+let incomeFilterState = {
+
+    period: "monthly",
+
+    month: new Date().getMonth(),
+
+    year: new Date().getFullYear()
+
+};
 let currentSearchQuery = "";
 let searchDebounceTimer = null;
 let filtersInitialized = false;
@@ -1171,240 +1188,9 @@ async function saveEdit(){
 
 function filterExpenses(){
 
-    const selectedMonth =
+    renderExpenses();
 
-    Number(
-
-        document
-        .getElementById("monthFilter")
-        .value
-    );
-
-
-
-    const selectedYear =
-
-    Number(
-
-        document
-        .getElementById("yearFilter")
-        .value
-    );
-
-
-
-    let filteredHTML = "";
-
-    let filteredTotal = 0;
-
-    let monthlyIncome = 0;
-
-    expensesData.forEach(expense => {
-
-        const expenseDate =
-
-        new Date(
-
-            expense.expense_date
-
-            ||
-
-            expense.created_at
-        );
-
-
-
-        const expenseMonth =
-
-        expenseDate.getMonth();
-
-
-
-        const expenseYear =
-
-        expenseDate.getFullYear();
-
-
-
-        if(
-
-            expenseMonth === selectedMonth
-
-            &&
-
-            expenseYear === selectedYear
-        ){
-
-            filteredTotal +=
-
-            Number(expense.amount);
-
-
-
-            filteredHTML += `
-
-                <div class="statement-item">
-
-                    <div class="statement-top">
-
-                        <div>
-
-                            <h4>
-
-                                ${expense.category}
-
-                            </h4>
-
-                            <p>
-
-                                ${expense.description ||
-
-                                "No Description"}
-
-                            </p>
-
-                        </div>
-
-
-
-                        <div class="statement-amount">
-
-                            ₹${expense.amount}
-
-                        </div>
-
-                    </div>
-
-
-
-                    <div class="statement-bottom">
-
-                        <span>
-
-                            ${expenseDate
-                            .toLocaleDateString()}
-
-                        </span>
-
-
-
-                        <div>
-
-                            <button
-
-                            class="icon-btn edit-icon"
-
-                            title="Edit"
-
-                            onclick='editExpense(${JSON.stringify(expense)})'>
-
-                                <i class="fa-solid fa-pen"></i>
-
-                            </button>
-
-
-
-                            <button
-
-                            class="icon-btn delete-icon"
-
-                            title="Delete"
-
-                            onclick='deleteExpense("${expense.id}")'>
-
-                                <i class="fa-solid fa-trash"></i>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            `;
-        }
-    });
-
-
-
-    document
-    .getElementById("allExpenses")
-    .innerHTML = filteredHTML;
-
-    incomeData.forEach(income => {
-
-        const incomeDate =
-
-        new Date(
-
-            income.income_date ||
-
-            income.created_at
-        );
-
-
-
-        if(
-
-            incomeDate.getMonth() === selectedMonth
-
-            &&
-
-            incomeDate.getFullYear() === selectedYear
-        ){
-
-            monthlyIncome +=
-
-            Number(income.amount);
-        }
-    });
-
-
-
-    document
-    .getElementById("filteredExpenseTotal")
-    .innerText = `₹${filteredTotal}`;
-
-
-
-    document
-    .getElementById("monthlyIncomeTotal")
-    .innerText = `₹${monthlyIncome}`;
-
-
-
-    const monthlyBalance =
-
-    monthlyIncome - filteredTotal;
-
-
-
-    const balanceEl =
-
-    document
-    .getElementById("monthlyBalance");
-
-
-
-    balanceEl.innerText =
-
-    `₹${monthlyBalance}`;
-
-
-
-    if(monthlyBalance >= 0){
-
-        balanceEl.style.color =
-        "#22c55e";
-    }
-    else{
-
-        balanceEl.style.color =
-        "#ef4444";
-    }
 }
-
 
 
 /* =========================
@@ -1491,15 +1277,27 @@ function setupFilterCards(){
 
 function setTransactionPeriod(type, period){
 
-    getFilterState(type).period = period;
+    const state =
+    getFilterState(type);
+
+    state.period = period;
+
+    if(type === "expense"){
+
+        expenseFilterState.period = period;
+
+    }else{
+
+        incomeFilterState.period = period;
+    }
 
     updateFilterControls(type);
 
     if(type === "expense"){
 
         renderExpenses();
-    }
-    else{
+
+    }else{
 
         renderIncome();
     }
@@ -1635,18 +1433,43 @@ function getTransactionDate(record, type){
 }
 
 
-function matchesPeriodFilter(record, type){
+function matchesPeriodFilter(record, type, state = null){
 
-    const state =
+    if(state){
+
+        if(state.period === "all"){
+
+            return true;
+        }
+
+        const date =
+        getTransactionDate(record, type);
+
+        if(Number.isNaN(date.getTime())){
+
+            return false;
+        }
+
+        if(state.period === "yearly"){
+
+            return date.getFullYear() === state.year;
+        }
+
+        return date.getMonth() === state.month
+            &&
+            date.getFullYear() === state.year;
+    }
+
+    const currentState =
     getFilterState(type);
 
-    if(state.period === "all"){
+    if(currentState.period === "all"){
 
         return true;
     }
 
     const date =
-    getTransactionDate(record, type);
+    getTransactionDate(record,type);
 
     if(Number.isNaN(date.getTime())){
 
@@ -1659,7 +1482,7 @@ function matchesPeriodFilter(record, type){
     const selectedYear =
     Number(elements.yearFilter.value);
 
-    if(state.period === "yearly"){
+    if(currentState.period === "yearly"){
 
         return date.getFullYear() === selectedYear;
     }
@@ -1668,7 +1491,8 @@ function matchesPeriodFilter(record, type){
     Number(elements.monthFilter.value);
 
     return date.getMonth() === selectedMonth
-    && date.getFullYear() === selectedYear;
+        &&
+        date.getFullYear() === selectedYear;
 }
 
 
@@ -2122,6 +1946,11 @@ function renderIncomeItem(income){
 
 
 function renderExpenses(){
+    expenseFilterState.month =
+    Number(document.getElementById("monthFilter").value);
+
+    expenseFilterState.year =
+    Number(document.getElementById("yearFilter").value);
 
     const periodExpenses =
     getPeriodRecords(expensesData, "expense");
@@ -2129,8 +1958,13 @@ function renderExpenses(){
     const visibleExpenses =
     applySearch(periodExpenses, "expense");
 
-    const periodIncome =
-    getPeriodRecords(incomeData, "income");
+    const periodIncome = incomeData.filter(income =>
+        matchesPeriodFilter(
+            income,
+            "income",
+            expenseFilterState
+        )
+    );
 
     const filteredTotal =
     getAmountTotal(periodExpenses);
